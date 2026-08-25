@@ -1,5 +1,6 @@
 local wezterm = require "wezterm"
 local scheme = require "utils".get_color_scheme()
+local addons = require "sessionizer-addons"
 
 local sessionizer = wezterm.plugin.require "https://github.com/mikkasendke/sessionizer.wezterm"
 -- local sessionizer = wezterm.plugin.require "file://" .. wezterm.home_dir .. "/.config/wezterm/plugins/sessionizer.wezterm"
@@ -12,7 +13,7 @@ local helpers = {}
 helpers.processing = {}
 
 function helpers.processing.color(c)
-    return sessionizer.for_each_entry(function(entry)
+    return sessionizer.for_each_entry(function(entry) 
         entry.label = wezterm.format {
             { Foreground = { Color = c or scheme.foreground } },
             { Text = entry.label },
@@ -30,7 +31,7 @@ end
 function helpers.CurrentWorkspace(opts)
     return function()
         local curr = wezterm.mux.get_active_workspace()
-        return { { label = "Current (" .. curr .. ")", id = curr } }
+        return { { label = "Current: " .. curr, id = curr } }
     end
 end
 
@@ -53,12 +54,18 @@ end
 local schema = {
     options = { callback = history.Wrapper(sessionizer.DefaultCallback) },
 
+    -- {
+        -- history.MostRecentWorkspace {},
+        -- processing = {
+            -- helpers.processing.padding(),
+            -- helpers.processing.color(scheme.brights[5]),
+        -- }
+    -- },
     {
         helpers.CurrentWorkspace {},
-        history.MostRecentWorkspace {},
         processing = {
             helpers.processing.padding(),
-            helpers.processing.color(scheme.brights[5]),
+            helpers.processing.color(scheme.brights[3])
         }
     },
     {
@@ -94,7 +101,8 @@ local schema = {
 
 module.config.keys = {
     { key = 's', mods = 'CTRL', action = sessionizer.show(schema) },
-    { key = "m", mods = "CTRL", action = history.switch_to_most_recent_workspace }
+    { key = "m", mods = "CTRL", action = history.switch_to_most_recent_workspace },
+    { key = "n", mods = "CTRL", action = addons.new_workspace_in_cwd() }
 }
 
 return module
