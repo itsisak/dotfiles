@@ -12,7 +12,7 @@ if [[ -n "$ZSH_DEBUGRC" ]]; then zmodload zsh/zprof; fi
 
 # Temporary prompt until modules are loaded
 setopt PROMPT_SUBST
-PROMPT=$'\n%~\n❯ '
+PROMPT=$'\n\n❯ ' # %~ for homedir
 
 HISTSIZE=10000
 SAVEHIST=10000
@@ -22,6 +22,7 @@ DISABLE_MAGIC_FUNCTIONS="true"
 DISABLE_UNTRACKED_FILES_DIRTY="true"
 ZVM_CURSOR_STYLE_ENABLED=false
 ZVM_VI_INSERT_ESCAPE_BINDKEY=jk
+ZVM_INIT_MODE=sourcing
 
 setopt SHARE_HISTORY
 setopt INC_APPEND_HISTORY
@@ -36,22 +37,24 @@ fi
 compinit -C
 
 local ZSH_CONFIG_DIR="$HOME/.config/zsh"
-local ZSH_PLUGINS_DIR="$ZSH_CONFIG_DIR/plugins"
-
-__source_plugin() { source "$ZSH_PLUGINS_DIR/$1/$1.plugin.zsh" }
-__source_config() { source "$ZSH_CONFIG_DIR/$1.zsh" }
+__source_config() { source "$ZSH_CONFIG_DIR/$1.zsh"; }
+__source_module() { source "$ZSH_CONFIG_DIR/modules/$1.zsh"; }
+__source_plugin() { source "$ZSH_CONFIG_DIR/plugins/$1/$1.plugin.zsh"; }
     
 __source_plugin zsh-defer
 
-zsh-defer +s __source_plugin zsh-autosuggestions
-zsh-defer +z __source_plugin zsh-syntax-highlighting
-zsh-defer    __source_plugin zsh-nvm-lazy-load
-zsh-defer    __source_plugin zsh-vi-mode
+zsh-defer +sz -mp __source_plugin zsh-autosuggestions
+zsh-defer +sz -mp __source_plugin zsh-syntax-highlighting
+zsh-defer +sz -mp __source_plugin zsh-nvm-lazy-load
+zsh-defer +sz -mp __source_plugin zsh-vi-mode
 
-zsh-defer __source_config modules
-zsh-defer __source_config with_loading
-zsh-defer __source_config functions
-zsh-defer __source_config keymap
-zsh-defer __source_config aliases
+zsh-defer +sz -mp __source_config with_loading
+zsh-defer +sz -mp __source_config functions
+zsh-defer +sz -mp __source_config keymap
+zsh-defer +sz -mp __source_config aliases
+
+zsh-defer +zs -mp __source_module z
+zsh-defer +sz -mp __source_module fzf
+zsh-defer +sz     __source_module starship
 
 if [[ -n "$ZSH_DEBUGRC" ]]; then zprof; fi

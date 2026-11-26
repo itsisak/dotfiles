@@ -38,6 +38,8 @@ alias mpv-manage='~/.config/mpv/manage'
 alias play='mpv-manage play'
 alias df="df -h"
 alias debug_zsh="time ZSH_DEBUGRC=1 zsh -i -c exit"
+alias iconsmith="open \"$HOME\"/code/dev/iconsmith/build/Iconsmith.app"
+alias chaos="open \"$HOME\"/code/dev/chaos/target/Chaos.app"
 
 
 

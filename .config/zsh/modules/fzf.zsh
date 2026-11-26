@@ -1,20 +1,3 @@
-# Zoxide
-eval "$(zoxide init zsh)"
-
-# Starship
-export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
-eval "$(starship init zsh)"
-
-# Pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-
-# Texcellent
-export TEXCELLENT_DIR="$HOME/.texcellent"
-[ -s "$TEXCELLENT_DIR/texcellent" ] && \. "$TEXCELLENT_DIR/texcellent"
-
-# FZF
 source <(fzf --zsh)
 export FZF_DEFAULT_OPTS='
     --color=fg:#dddddd,fg+:#ffffff,bg:-1,bg+:-1

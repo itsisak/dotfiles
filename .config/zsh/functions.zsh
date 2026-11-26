@@ -21,6 +21,14 @@ function open_vim() {
     fzf_with_preview --bind 'enter:become(vim {})'
 }
 
+function gco() {
+    if [ $# -gt 0 ]; then
+        git checkout "$@"
+        return
+    fi
+    git checkout $(git branch | fzf)
+}
+
 function find_all() {
     if [ "$#" -gt 0 ]; then 
          rg --ignore-case --files-with-matches  --no-messages "$1" \
