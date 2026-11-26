@@ -1,0 +1,8 @@
+theme = hazyland
+
+macos-icon = custom-style
+macos-icon-frame = plastic
+macos-icon-ghost-color = #c000c7
+macos-icon-screen-color = #100020
+
+
