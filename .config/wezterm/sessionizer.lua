@@ -80,6 +80,8 @@ local schema = {
     },
     {
         helpers.directory { wezterm.home_dir .. "/code/webkom" },
+        helpers.directory { wezterm.home_dir .. "/code/installer" },
+        helpers.directory { wezterm.home_dir .. "/code/master" },
         helpers.directory { wezterm.home_dir .. "/code/subjects" },
         helpers.directory { wezterm.home_dir .. "/dotfiles" },
         helpers.directory { wezterm.home_dir .. "/media" },
@@ -100,9 +102,9 @@ local schema = {
 }
 
 module.config.keys = {
-    { key = 's', mods = 'CTRL', action = sessionizer.show(schema) },
-    { key = "m", mods = "CTRL", action = history.switch_to_most_recent_workspace },
-    { key = "n", mods = "CTRL", action = addons.new_workspace_in_cwd() }
+    { key = 's', mods = 'CMD|CTRL', action = sessionizer.show(schema) },
+    { key = "m", mods = "CMD|CTRL", action = history.switch_to_most_recent_workspace },
+    { key = "n", mods = "CMD|CTRL", action = addons.new_workspace_in_cwd(history.Wrapper(function() end)) }
 }
 
 return module

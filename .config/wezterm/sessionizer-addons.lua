@@ -17,11 +17,11 @@ local function unique_name(base)
   return base .. "-" .. i
 end
 
-function module.new_workspace_in_cwd()
+function module.new_workspace_in_cwd(callback)
   return wezterm.action_callback(function(window, pane)
     local cwd = pane_cwd(pane)
     local new_name = unique_name(cwd)
-
+    callback(window, pane, cwd, new_name)
     window:perform_action(
       wezterm.action.SwitchToWorkspace {
         name = new_name,
