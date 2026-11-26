@@ -1,3 +1,4 @@
 .tmp*
 **/zed/embeddings/
 **/zed/prompts/
+.DS_Store
